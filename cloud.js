@@ -89,47 +89,9 @@ document.getElementById("logoutBtn").addEventListener("click", function () {
     window.setTasks([]);
   });
 });
-const googleSwitchBtn = document.getElementById("googleSwitchBtn");
-  localStorage.clear();
-  sessionStorage.clear();
-  try {
-    if (typeof auth !== "undefined" && auth.currentUser) {
-      await signOut(auth);
-    }
-  } catch (e) {}
-  document.addEventListener("click", async (e) => {
-  const btn = e.target.closest("#googleSwitchBtn");
-  if (!btn) return;
-
-  e.preventDefault();
-
-  try {
-    localStorage.clear();
-    sessionStorage.clear();
-  } catch (_) {}
-
-  try {
-    if (typeof auth !== "undefined" && auth.currentUser && typeof signOut === "function") {
-      await signOut(auth);
-    }
-    if (
-      typeof signInWithPopup === "function" &&
-      typeof auth !== "undefined" &&
-      typeof googleProvider !== "undefined"
-    ) {
-      await signInWithPopup(auth, googleProvider);
-      return;
-    }
-  } catch (err) {
-    console.error("Switch sign-in error:", err);
-  }
-
-  const loginEl = document.getElementById("loginScreen");
-  if (loginEl) {
-    loginEl.classList.remove("hidden");
-    loginEl.style.display = "flex";
-    loginEl.style.position = "fixed";
-    loginEl.style.inset = "0";
-    loginEl.style.zIndex = "9999";
-  }
+document.getElementById("googleSwitchBtn")?.addEventListener("click", function () {
+  localStorage.removeItem("guest");
+  signInWithPopup(auth, new GoogleAuthProvider()).catch(function (error) {
+    alert("Login failed: " + error.code);
+  });
 });
