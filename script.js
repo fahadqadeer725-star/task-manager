@@ -16,6 +16,10 @@ let filterPriority = "all";
 let sortBy = "default";
 function saveTasks() {
   localStorage.setItem("tasks", JSON.stringify(tasks));
+  if (window.cloudSave) {
+    window.cloudSave(tasks);
+  }
+}
 }
 
 function addTask() {
@@ -490,3 +494,12 @@ document.getElementById("notifyBtn").addEventListener("click", function () {
 updateNotifyBtn();
 checkReminders();
 setInterval(checkReminders, 60000);
+window.getTasks = function () {
+  return tasks;
+};
+
+window.setTasks = function (newTasks) {
+  tasks = newTasks;
+  localStorage.setItem("tasks", JSON.stringify(tasks));
+  renderTasks();
+};

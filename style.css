@@ -647,3 +647,98 @@ body.light .toolbar #notifyBtn {
   color: #5b21b6;
   border-color: #c4b5fd;
 }
+[hidden] {
+  display: none !important;
+}
+
+.login-screen {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 100;
+}
+
+.login-box {
+  background: #151022;
+  border: 1px solid #7c3aed;
+  border-radius: 16px;
+  padding: 32px 28px;
+  max-width: 380px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(124, 58, 237, 0.35);
+}
+
+.login-box h2 {
+  color: #c084fc;
+  margin: 0 0 10px;
+}
+
+.login-box p {
+  color: #9ca3af;
+  font-size: 14px;
+  margin: 0 0 22px;
+}
+
+.login-box button {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  background: linear-gradient(135deg, #7c3aed, #a855f7);
+  color: white;
+}
+
+.login-box .guest-btn {
+  background: transparent;
+  border: 1px solid #3b1f6b;
+  color: #c4b5fd;
+}
+
+.user-bar {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #151022;
+  border: 1px solid #3b1f6b;
+  border-radius: 30px;
+  padding: 5px 12px 5px 5px;
+  font-size: 13px;
+  color: #e5e7eb;
+  z-index: 10;
+}
+
+.user-bar img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+
+.user-bar button {
+  background: #3b1f2b;
+  color: #f87171;
+  border: none;
+  border-radius: 20px;
+  padding: 4px 10px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 700px) {
+  .user-bar span {
+    display: none;
+  }
+}
