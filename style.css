@@ -742,3 +742,12 @@ body.light .toolbar #notifyBtn {
     display: none;
   }
 }
+#googleSwitchBtn {
+  background: rgba(139, 92, 246, 0.25);
+  color: #f3e8ff;
+  border: 1px solid rgba(168, 85, 247, 0.7);
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-weight: 600;
+  cursor: pointer;
+}

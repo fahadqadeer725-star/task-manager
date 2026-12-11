@@ -89,3 +89,18 @@ document.getElementById("logoutBtn").addEventListener("click", function () {
     window.setTasks([]);
   });
 });
+const googleSwitchBtn = document.getElementById("googleSwitchBtn");
+googleSwitchBtn?.addEventListener("click", async () => {
+  localStorage.clear();
+  sessionStorage.clear();
+  try {
+    if (typeof auth !== "undefined" && auth.currentUser) {
+      await signOut(auth);
+    }
+  } catch (e) {}
+  const loginEl = document.getElementById("loginScreen");
+  if (loginEl) {
+    loginEl.classList.remove("hidden");
+    loginEl.style.display = "flex";
+  }
+});
