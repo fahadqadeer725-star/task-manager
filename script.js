@@ -20,8 +20,6 @@ function saveTasks() {
     window.cloudSave(tasks);
   }
 }
-}
-
 function addTask() {
   const text = taskInput.value.trim();
 
