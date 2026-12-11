@@ -104,3 +104,22 @@ googleSwitchBtn?.addEventListener("click", async () => {
     loginEl.style.display = "flex";
   }
 });
+document.addEventListener("DOMContentLoaded", () => {
+  const googleSwitchBtn = document.getElementById("googleSwitchBtn");
+  const loginScreen = document.getElementById("loginScreen");
+
+  googleSwitchBtn?.addEventListener("click", async (e) => {
+    e.preventDefault();
+
+    try {
+      localStorage.removeItem("guestMode");
+      localStorage.removeItem("isGuest");
+      localStorage.removeItem("guest");
+    } catch (_) {}
+
+    if (loginScreen) {
+      loginScreen.classList.remove("hidden");
+      loginScreen.style.display = "flex";
+    }
+  });
+});
