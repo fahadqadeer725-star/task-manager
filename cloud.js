@@ -90,7 +90,6 @@ document.getElementById("logoutBtn").addEventListener("click", function () {
   });
 });
 const googleSwitchBtn = document.getElementById("googleSwitchBtn");
-googleSwitchBtn?.addEventListener("click", async () => {
   localStorage.clear();
   sessionStorage.clear();
   try {
@@ -98,32 +97,7 @@ googleSwitchBtn?.addEventListener("click", async () => {
       await signOut(auth);
     }
   } catch (e) {}
-  const loginEl = document.getElementById("loginScreen");
-  if (loginEl) {
-    loginEl.classList.remove("hidden");
-    loginEl.style.display = "flex";
-  }
-});
-document.addEventListener("DOMContentLoaded", () => {
-  const googleSwitchBtn = document.getElementById("googleSwitchBtn");
-  const loginScreen = document.getElementById("loginScreen");
-
-  googleSwitchBtn?.addEventListener("click", async (e) => {
-    e.preventDefault();
-
-    try {
-      localStorage.removeItem("guestMode");
-      localStorage.removeItem("isGuest");
-      localStorage.removeItem("guest");
-    } catch (_) {}
-
-    if (loginScreen) {
-      loginScreen.classList.remove("hidden");
-      loginScreen.style.display = "flex";
-    }
-  });
-});
-document.addEventListener("click", async (e) => {
+  document.addEventListener("click", async (e) => {
   const btn = e.target.closest("#googleSwitchBtn");
   if (!btn) return;
 
